@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07142f">
+  <title>Constelación de cartas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula nebula-one" aria-hidden="true"></div>
+  <div class="nebula nebula-two" aria-hidden="true"></div>
+  <div class="nebula nebula-three" aria-hidden="true"></div>
+
+  <section id="entry-screen" class="entry-screen" aria-labelledby="entry-title">
+    <svg class="rabbit-constellation" viewBox="0 0 520 360" role="img" aria-label="Constelación de un conejo">
+      <g class="rabbit-lines">
+        <path d="M112 244 L155 214 L205 230 L246 190 L302 202 L350 166 L390 188 L430 224 L386 250 L330 266 L278 252 L220 274 L168 258 Z"/>
+        <path d="M205 230 L196 168 L214 118"/>
+        <path d="M246 190 L244 128 L226 76"/>
+        <path d="M302 202 L320 136 L347 92"/>
+        <path d="M350 166 L364 112 L386 82"/>
+        <path d="M278 252 L292 306 L348 286"/>
+        <path d="M220 274 L206 318 L254 302"/>
+      </g>
+      <g class="rabbit-stars">
+        <circle cx="112" cy="244" r="3"/><circle cx="155" cy="214" r="2.5"/>
+        <circle cx="205" cy="230" r="3.5"/><circle cx="246" cy="190" r="3"/>
+        <circle cx="302" cy="202" r="4"/><circle cx="350" cy="166" r="3"/>
+        <circle cx="390" cy="188" r="2.5"/><circle cx="430" cy="224" r="3.5"/>
+        <circle cx="386" cy="250" r="3"/><circle cx="330" cy="266" r="2.5"/>
+        <circle cx="278" cy="252" r="3.5"/><circle cx="220" cy="274" r="3"/>
+        <circle cx="168" cy="258" r="2.5"/><circle cx="196" cy="168" r="2.5"/>
+        <circle cx="214" cy="118" r="3"/><circle cx="244" cy="128" r="2.5"/>
+        <circle cx="226" cy="76" r="3.5"/><circle cx="320" cy="136" r="2.5"/>
+        <circle cx="347" cy="92" r="3"/><circle cx="364" cy="112" r="2.5"/>
+        <circle cx="386" cy="82" r="3.5"/><circle cx="292" cy="306" r="3"/>
+        <circle cx="348" cy="286" r="2.5"/><circle cx="206" cy="318" r="3"/>
+        <circle cx="254" cy="302" r="2.5"/>
+      </g>
+    </svg>
+    <svg class="cat-constellation" viewBox="0 0 360 300" role="img" aria-label="Constelación de un gato">
+      <g class="cat-lines">
+        <path d="M78 92 L92 42 L132 78 L174 62 L212 90 L252 48 L258 112"/>
+        <path d="M78 92 L70 156 L112 188 L168 198 L224 184 L258 112"/>
+        <path d="M112 188 L112 246 L168 198 L216 246 L224 184"/>
+        <path d="M112 246 L74 268 M216 246 L250 268"/>
+        <path d="M168 198 L168 246"/>
+        <circle cx="168" cy="198" r="2"/>
+      </g>
+      <g class="cat-stars">
+        <circle cx="78" cy="92" r="3"/><circle cx="92" cy="42" r="3.5"/>
+        <circle cx="132" cy="78" r="2.5"/><circle cx="174" cy="62" r="3"/>
+        <circle cx="212" cy="90" r="3"/><circle cx="252" cy="48" r="3.5"/>
+        <circle cx="258" cy="112" r="3"/><circle cx="224" cy="184" r="3"/>
+        <circle cx="168" cy="198" r="4"/><circle cx="112" cy="188" r="3"/>
+        <circle cx="70" cy="156" r="2.5"/><circle cx="112" cy="246" r="3"/>
+        <circle cx="216" cy="246" r="3"/><circle cx="74" cy="268" r="2.5"/>
+        <circle cx="250" cy="268" r="2.5"/><circle cx="168" cy="246" r="3"/>
+      </g>
+    </svg>
+    <div class="entry-card">
+      <p class="eyebrow">Un universo reservado</p>
+      <h1 id="entry-title">Para Mi Feña</h1>
+      <p>Introduce nuestra fecha especial.</p>
+      <form id="entry-form" autocomplete="off">
+        <label class="sr-only" for="password">Fecha especial</label>
+        <input id="password" name="password" type="password" inputmode="numeric" maxlength="4" placeholder="DDMM" aria-describedby="entry-error">
+        <button type="submit">Entrar al universo</button>
+        <p id="entry-error" class="entry-error" role="alert"></p>
+      </form>
+      <p class="entry-hint"><span aria-hidden="true">✦</span> Pista: la misma clave de tu anterior cartita</p>
+    </div>
+  </section>
+
+  <main class="universe" id="main-universe" aria-hidden="true">
+    <header class="hero">
+      <p class="eyebrow">Cartas entre galaxias</p>
+      <h1>Nuestro universo</h1>
+      <p class="subtitle">Hay pequeñas estrellas que guardan palabras para ti.</p>
+      <p id="discovery-counter" class="discovery-counter" aria-live="polite">0 / 6 estrellas descubiertas</p>
+      <div class="reading-guide" aria-label="Orden sugerido para abrir las cartas">
+        <p class="reading-guide-title"><span aria-hidden="true">✦</span> Sigue nuestra historia</p>
+        <ol id="reading-order" class="reading-order"></ol>
+      </div>
+    </header>
+
+    <section id="cosmos" class="cosmos" aria-label="Cartas del universo">
+      <svg id="constellations" class="constellations" aria-hidden="true"></svg>
+    </section>
+  </main>
+
+  <div id="final-letter-link" class="final-letter-link">
+    <a href="carta-especial.html" aria-label="Abrir la carta final">
+      <span class="final-letter-seal" aria-hidden="true">✦</span>
+      <span class="final-letter-copy">
+        <strong>Carta especial</strong>
+        <small>Abrir después de leer todas las cartas</small>
+      </span>
+    </a>
+  </div>
+
+  <div id="spotify-player" class="spotify-player">
+    <iframe
+      data-testid="embed-iframe"
+      src="https://open.spotify.com/embed/track/38tfi9dtBQQ5Wyt7EL0G3z?utm_source=generator&amp;si=81cf091ee7dc4157&amp;theme=0"
+      title="Reproducción musical"
+      width="300"
+      height="80"
+      frameBorder="0"
+      allowfullscreen=""
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+    ></iframe>
+  </div>
+
+  <div id="letter-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="letter-title" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="letter-card">
+      <button class="close-button" type="button" aria-label="Cerrar carta" data-close-modal>
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <p class="letter-kicker">Una carta para ti</p>
+      <h2 id="letter-title"></h2>
+      <time id="letter-date"></time>
+      <div class="letter-divider" aria-hidden="true"></div>
+      <p id="letter-message"></p>
+      <button class="modal-close" type="button" data-close-modal>Cerrar carta</button>
+    </article>
+  </div>
+
+  <script src="cartas.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
